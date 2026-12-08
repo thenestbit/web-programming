@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>thenestbit</title>
+  <style>
+    input { width: 5em; }
+  </style>
+</head>
+<body>
+  <h4>thenestbit</h4>
+  <p>
+    <input type="number" step="any" id="n1" aria-label="Коэффициент x первого уравнения" value="2">x +
+    <input type="number" step="any" id="n2" aria-label="Коэффициент y первого уравнения" value="3">y =
+    <input type="number" step="any" id="n3" aria-label="Правая часть первого уравнения" value="18">
+  </p>
+  <p>
+    <input type="number" step="any" id="n4" aria-label="Коэффициент x второго уравнения" value="1">x +
+    <input type="number" step="any" id="n5" aria-label="Коэффициент y второго уравнения" value="-1">y =
+    <input type="number" step="any" id="n6" aria-label="Правая часть второго уравнения" value="-1">
+  </p>
+  <button type="button" id="bt" onclick="
+    function coefficient(id) {
+      var value = document.getElementById(id).value;
+      return value === '' ? NaN : Number(value);
+    }
+    var a = coefficient('n1'), b = coefficient('n2'), c = coefficient('n3');
+    var d = coefficient('n4'), e = coefficient('n5'), f = coefficient('n6');
+    var det = a * e - b * d;
+    var x = (c * e - b * f) / det;
+    var y = (a * f - c * d) / det;
+    document.getElementById('result1').value = isFinite(x) ? x : '';
+    document.getElementById('result2').value = isFinite(y) ? y : '';
+  ">Выполнить задание</button>
+  <p>
+    <label>x = <input id="result1" type="number" step="any"></label>
+    <label>y = <input id="result2" type="number" step="any"></label>
+  </p>
+</body>
+</html>
