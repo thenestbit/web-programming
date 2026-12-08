@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Количество простых чисел</title>
+</head>
+<body>
+  <h4>thenestbit</h4>
+  <script>
+    function countPrimes(limit) {
+      if (limit < 2) return 0;
+
+      const composite = new Uint8Array(limit + 1);
+      for (let prime = 2; prime * prime <= limit; prime++) {
+        if (composite[prime]) continue;
+        for (let multiple = prime * prime; multiple <= limit; multiple += prime) {
+          composite[multiple] = 1;
+        }
+      }
+
+      let count = 0;
+      for (let number = 2; number <= limit; number++) {
+        if (!composite[number]) count++;
+      }
+      return count;
+    }
+
+    const query = location.search.slice(1);
+    const limit = Number(query);
+    if (query && Number.isSafeInteger(limit)) {
+      document.title = String(countPrimes(limit));
+    }
+  </script>
+</body>
+</html>
