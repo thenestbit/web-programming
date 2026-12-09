@@ -13,7 +13,9 @@
       div.id = 'i' + i;
       fragment.appendChild(div);
     }
-    document.body.firstElementChild.replaceChildren(fragment);
+    const article = document.body.firstElementChild;
+    article.textContent = '';
+    article.appendChild(fragment);
   ">Выполнить задание</button>
 </body>
 </html>
